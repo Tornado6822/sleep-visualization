@@ -11,8 +11,12 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
+    "i18next": "^26.3.6",
+    "papaparse": "^5.5.4",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "react-i18next": "^17.0.10",
+    "recharts": "^3.9.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
