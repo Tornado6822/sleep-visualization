@@ -14,7 +14,7 @@ const SleepBarChart = ({ data }) => {
     <BarChart
       style={{
         width: "100%",
-        maxWidth: "700px",
+        maxWidth: "2000px",
         maxHeight: "70vh",
         aspectRatio: 1.618,
       }}
@@ -29,7 +29,7 @@ const SleepBarChart = ({ data }) => {
     >
       <CartesianGrid strokeDasharray="3 3" />
       <XAxis dataKey="profession" />
-      <YAxis width="auto" />
+      <YAxis width="" />
       <Tooltip />
       <Legend />
       <Bar
