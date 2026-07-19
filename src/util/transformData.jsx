@@ -48,13 +48,30 @@ export function transformData(rows) {
 
   return Object.values(groupedData).map((p) => ({
     profession: p.profession,
-    sleepDuration: (p.totalSleep / p.count).toFixed(2),
+    Sleep Duration: (p.totalSleep / p.count).toFixed(2),
   }));
 }
 
 export function getSleepData(rows) {
-  return rows.map((r) => ({
-    sleepQuality: r["Quality of Sleep"],
-    stress: r["Stress Level"],
+  const groupedData = rows.reduce((accumulator, person) => {
+    const age = person.Age;
+
+    if (!accumulator[age]) {
+      accumulator[age] = {
+        age,
+        totalSleep: 0,
+        count: 0,
+      };
+    }
+
+    accumulator[age].totalSleep += person["Sleep Duration"];
+    accumulator[age].count++;
+
+    return accumulator;
+  }, {});
+
+  return Object.values(groupedData).map((p) => ({
+    age: p.age,
+    sleepDuration: (p.totalSleep / p.count).toFixed(2),
   }));
 }
