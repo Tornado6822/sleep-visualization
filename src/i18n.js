@@ -8,7 +8,8 @@ const resources = {
       avgDuration: "Average Sleep Duration",
       dataSourceTitle: "Data Source",
       dataSourceValue: "Kaggle - Sleep Health and Lifestyle Dataset",
-      sleepChartLegend: "Sleep Duration",
+      sleepChartLegend: "Average Sleep Duration",
+      professionChartTitle: "Average Sleep Duration by Profession",
 
       professions: {
         "Software Engineer": "Software Dev.",
@@ -31,7 +32,8 @@ const resources = {
       avgDuration: "Durée moyenne de Sommeil",
       dataSourceTitle: "Source de Données",
       dataSourceValue: "Kaggle - Données de Sommeil et Santé",
-      sleepChartLegend: "Durée de Sommeil",
+      sleepChartLegend: "Durée de Sommeil Moyenne",
+      professionChartTitle: "Durée de Sommeil Moyenne par Métier",
 
       professions: {
         Doctor: "Docteur",

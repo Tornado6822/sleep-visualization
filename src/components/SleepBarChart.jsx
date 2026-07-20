@@ -36,7 +36,11 @@ const SleepBarChart = ({ data }) => {
         tickFormatter={(value) => t(`professions.${value}`)}
       />
       <YAxis width="" />
-      <Tooltip />
+      <Tooltip
+        formatter={(value, name) => {
+          return [`${value}hrs`, t("avgDuration")];
+        }}
+      />
       <Legend />
       <Bar
         name={t("sleepChartLegend")}

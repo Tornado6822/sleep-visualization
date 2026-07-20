@@ -5,10 +5,12 @@ import { transformData, getSleepData, getAvgSleep } from "./util/transformData";
 import DashboardNavbar from "./components/DashboardNav";
 import AgeLineChart from "./components/AgeLineChart";
 import InfoCard from "./components/InfoCard";
+import { useTranslation } from "react-i18next";
 
 import "./app.css";
 
 function App() {
+  const { t, i18n } = useTranslation();
   const { rows, loading, error } = parseCsvData("./sleepData.csv");
 
   const data1 = transformData(rows);
@@ -31,7 +33,7 @@ function App() {
           </div>
         </div>
         <div className="chart-card container p-2 my-4">
-          <h1>Sleep by Profession</h1>
+          <h1>{t("professionChartTitle")}</h1>
           <SleepBarChart data={data1} />
         </div>
         <div className="chart-card">
