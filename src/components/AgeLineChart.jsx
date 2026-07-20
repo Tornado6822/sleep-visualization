@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import { useTranslation } from "react-i18next";
 
-function PopulationLineChart({ data }) {
+function AgeLineChart({ data }) {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={data}>
@@ -34,4 +34,4 @@ function PopulationLineChart({ data }) {
   );
 }
 
-export default PopulationLineChart;
+export default AgeLineChart;

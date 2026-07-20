@@ -8,14 +8,17 @@ import {
   Legend,
 } from "recharts";
 
-// #endregion
+import { useTranslation } from "react-i18next";
+
 const SleepBarChart = ({ data }) => {
+  const { t, i18n } = useTranslation();
+
   return (
     <BarChart
       style={{
         width: "100%",
         maxWidth: "2000px",
-        maxHeight: "70vh",
+        maxHeight: "50vh",
         aspectRatio: 1.618,
       }}
       responsive
@@ -28,14 +31,18 @@ const SleepBarChart = ({ data }) => {
       }}
     >
       <CartesianGrid strokeDasharray="3 3" />
-      <XAxis dataKey="profession" />
+      <XAxis
+        dataKey="profession"
+        tickFormatter={(value) => t(`professions.${value}`)}
+      />
       <YAxis width="" />
       <Tooltip />
       <Legend />
       <Bar
+        name={t("sleepChartLegend")}
         dataKey="sleepDuration"
-        fill="#8884d8"
-        activeBar={{ fill: "pink", stroke: "blue" }}
+        fill="var(--accent)"
+        activeBar={{ fill: "var(--chartBarHover)", stroke: "var(--accent)" }}
         radius={[10, 10, 0, 0]}
       />
     </BarChart>

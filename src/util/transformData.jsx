@@ -48,7 +48,7 @@ export function transformData(rows) {
 
   return Object.values(groupedData).map((p) => ({
     profession: p.profession,
-    Sleep Duration: (p.totalSleep / p.count).toFixed(2),
+    sleepDuration: (p.totalSleep / p.count).toFixed(2),
   }));
 }
 
@@ -74,4 +74,18 @@ export function getSleepData(rows) {
     age: p.age,
     sleepDuration: (p.totalSleep / p.count).toFixed(2),
   }));
+}
+
+export function getAvgSleep(rows) {
+  const avgSleep = rows.reduce(
+    (acc, person) => {
+      acc.total += person["Sleep Duration"];
+      acc.count++;
+
+      return acc;
+    },
+    { total: 0, count: 0 },
+  );
+
+  return (avgSleep.total / avgSleep.count).toFixed(2);
 }

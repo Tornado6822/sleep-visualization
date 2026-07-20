@@ -1,0 +1,23 @@
+:root {
+  --bg-color: #f8fafc;
+  --card-color: #ffffff;
+
+  --primary: #1e3a5f;
+  --secondary: #4a90e2;
+  --accent: #38b2ac;
+  --purple: #805ad5;
+  --danger: #f56565;
+
+  --text: #1f2937;
+  --muted: #64748b;
+
+  --border: #e2e8f0;
+
+  --chartBar: #38b2ac;
+  --chartBarHover: #2c7a7b;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text);
+}
