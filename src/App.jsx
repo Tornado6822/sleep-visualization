@@ -8,7 +8,7 @@ import InfoCard from "./components/InfoCard";
 import { useTranslation } from "react-i18next";
 import Select from "react-select";
 
-import "./app.css";
+import "./App.css";
 
 function App() {
   const { t, i18n } = useTranslation();
