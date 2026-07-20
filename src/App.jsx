@@ -18,8 +18,6 @@ function App() {
 
   const avgSleep = getAvgSleep(rows);
 
-  console.log(data2);
-
   return (
     <>
       <DashboardNavbar />
@@ -32,15 +30,16 @@ function App() {
             <InfoCard title="dataSourceTitle" value="dataSourceValue" />
           </div>
         </div>
-        <div className="chart-card container p-2 my-4">
-          <h1>{t("professionChartTitle")}</h1>
+        <div className="chart-card container my-4">
+          <h4>{t("professionChartTitle")}</h4>
           <SleepBarChart data={data1} />
         </div>
         <div className="chart-card">
+          <h4>{t("ageChartTitle")}</h4>
           <AgeLineChart data={data2} />
         </div>
       </div>
-      <footer className=" text-center py-4 mt-5">
+      <footer className=" text-center py-4">
         <small> © 2026 Patrick Morel. All rights reserved.</small>
       </footer>
     </>

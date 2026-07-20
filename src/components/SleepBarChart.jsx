@@ -18,7 +18,7 @@ const SleepBarChart = ({ data }) => {
       style={{
         width: "100%",
         maxWidth: "2000px",
-        maxHeight: "50vh",
+        maxHeight: "25vh",
         aspectRatio: 1.618,
       }}
       responsive

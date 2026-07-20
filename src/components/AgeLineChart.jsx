@@ -11,24 +11,34 @@ import {
 import { useTranslation } from "react-i18next";
 
 function AgeLineChart({ data }) {
+  const { t, i18n } = useTranslation();
   return (
-    <ResponsiveContainer width="100%" height={300}>
+    <ResponsiveContainer width="100%" height={275}>
       <LineChart data={data}>
         <CartesianGrid strokeDasharray="6 6" />
         <XAxis dataKey="age" />
         <YAxis
-          tickFormatter={(v) => (v / 1000000).toFixed(1) + "M"}
+          tickFormatter={(v) => v.toFixed(1) + "Hrs"}
           domain={["auto", "auto"]}
         />
-        <Tooltip formatter={(v) => v.toLocaleString()} />
+        <Tooltip
+          formatter={(value, name) => {
+            return [`${value}hrs`, t("avgDuration")];
+          }}
+        />
         <Line
           type="monotone"
           dataKey="sleepDuration"
-          stroke="#0d6efd"
+          stroke="var(--accent)"
           strokeWidth={2}
           dot={false}
         />
-        <Brush dataKey="age" height={24} stroke="#0d6efd" travellerWidth={10} />
+        <Brush
+          dataKey="age"
+          height={24}
+          stroke="var(--accent)"
+          travellerWidth={10}
+        />
       </LineChart>
     </ResponsiveContainer>
   );
