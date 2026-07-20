@@ -17,6 +17,7 @@
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.2.6",
     "react-i18next": "^17.0.10",
+    "react-select": "^5.10.2",
     "recharts": "^3.9.2"
   },
   "devDependencies": {

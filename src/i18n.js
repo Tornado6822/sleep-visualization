@@ -11,6 +11,8 @@ const resources = {
       sleepChartLegend: "Average Sleep Duration",
       professionChartTitle: "Average Sleep Duration by Profession",
       ageChartTitle: "Average Sleep Duration by Age",
+      "All rights reserved": "All rights reserved",
+      selectProfessions: "Select Professions",
 
       professions: {
         "Software Engineer": "Software Dev.",
@@ -36,6 +38,8 @@ const resources = {
       sleepChartLegend: "Durée de Sommeil Moyenne",
       professionChartTitle: "Durée de Sommeil Moyenne par Métier",
       ageChartTitle: "Durée de Sommeil Moyenne par Age",
+      "All rights reserved": "Tous droits réservés",
+      selectProfessions: "Choisir Métiers",
 
       professions: {
         Doctor: "Docteur",

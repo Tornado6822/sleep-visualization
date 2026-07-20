@@ -28,23 +28,31 @@ export function latestByProvince(rows) {
 }
 */
 
-export function transformData(rows) {
-  const groupedData = rows.reduce((accumulator, person) => {
-    const profession = person.Occupation;
+export function transformData(rows, selectedProfessions) {
+  const groupedData = rows
+    .filter((person) => {
+      if (selectedProfessions.length === 0) {
+        return true;
+      }
 
-    if (!accumulator[profession]) {
-      accumulator[profession] = {
-        profession,
-        totalSleep: 0,
-        count: 0,
-      };
-    }
+      return selectedProfessions.includes(person.Occupation);
+    })
+    .reduce((accumulator, person) => {
+      const profession = person.Occupation;
 
-    accumulator[profession].totalSleep += person["Sleep Duration"];
-    accumulator[profession].count++;
+      if (!accumulator[profession]) {
+        accumulator[profession] = {
+          profession,
+          totalSleep: 0,
+          count: 0,
+        };
+      }
 
-    return accumulator;
-  }, {});
+      accumulator[profession].totalSleep += person["Sleep Duration"];
+      accumulator[profession].count++;
+
+      return accumulator;
+    }, {});
 
   return Object.values(groupedData).map((p) => ({
     profession: p.profession,

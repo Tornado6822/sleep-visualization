@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 function AgeLineChart({ data }) {
   const { t, i18n } = useTranslation();
   return (
-    <ResponsiveContainer width="100%" height={275}>
+    <ResponsiveContainer width="100%" height={270}>
       <LineChart data={data}>
         <CartesianGrid strokeDasharray="6 6" />
         <XAxis dataKey="age" />

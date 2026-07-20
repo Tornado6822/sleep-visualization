@@ -6,6 +6,7 @@ import DashboardNavbar from "./components/DashboardNav";
 import AgeLineChart from "./components/AgeLineChart";
 import InfoCard from "./components/InfoCard";
 import { useTranslation } from "react-i18next";
+import Select from "react-select";
 
 import "./app.css";
 
@@ -13,7 +14,10 @@ function App() {
   const { t, i18n } = useTranslation();
   const { rows, loading, error } = parseCsvData("./sleepData.csv");
 
-  const data1 = transformData(rows);
+  const [selectedProfessions, setSelectedProfessions] = useState([]);
+  const professions = [...new Set(rows.map((p) => p.Occupation))];
+
+  const data1 = transformData(rows, selectedProfessions);
   const data2 = getSleepData(rows);
 
   const avgSleep = getAvgSleep(rows);
@@ -33,6 +37,21 @@ function App() {
         <div className="chart-card container my-4">
           <h4>{t("professionChartTitle")}</h4>
           <SleepBarChart data={data1} />
+          <Select
+            isMulti
+            className="profession-select"
+            classNamePrefix="select"
+            placeholder={t("selectProfessions")}
+            options={professions.map((profession) => ({
+              value: profession,
+              label: t(`professions.${profession}`),
+            }))}
+            onChange={(selected) =>
+              setSelectedProfessions(
+                selected ? selected.map((item) => item.value) : [],
+              )
+            }
+          />
         </div>
         <div className="chart-card">
           <h4>{t("ageChartTitle")}</h4>
@@ -40,7 +59,7 @@ function App() {
         </div>
       </div>
       <footer className=" text-center py-4">
-        <small> © 2026 Patrick Morel. All rights reserved.</small>
+        <small> © 2026 Patrick Morel. {t("All rights reserved")}.</small>
       </footer>
     </>
   );

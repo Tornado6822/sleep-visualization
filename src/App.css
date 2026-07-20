@@ -2,7 +2,94 @@
   background: var(--card-color);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 1.5rem;
+  padding: 1rem;
   margin-bottom: 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Main control */
+.profession-select .select__control {
+  background-color: var(--card-color);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 44px;
+  box-shadow: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profession-select .select__control:hover {
+  border-color: var(--accent);
+}
+
+.profession-select .select__control--is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.2);
+}
+
+/* Dropdown menu */
+.profession-select .select__menu {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Individual options */
+.profession-select .select__option {
+  color: var(--text);
+  cursor: pointer;
+}
+
+.profession-select .select__option--is-focused {
+  background-color: #e6fffa;
+}
+
+.profession-select .select__option--is-selected {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* Selected chips */
+.profession-select .select__multi-value {
+  background-color: var(--accent);
+  border-radius: 8px;
+}
+
+.profession-select .select__multi-value__label {
+  color: white;
+  font-weight: 500;
+}
+
+.profession-select .select__multi-value__remove {
+  color: white;
+}
+
+.profession-select .select__multi-value__remove:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Placeholder */
+.profession-select .select__placeholder {
+  color: var(--muted);
+}
+
+/* Selected text */
+.profession-select .select__single-value {
+  color: var(--text);
+}
+
+/* Dropdown arrow */
+.profession-select .select__dropdown-indicator {
+  color: var(--muted);
+}
+
+.profession-select .select__dropdown-indicator:hover {
+  color: var(--primary);
+}
+
+/* Separator */
+.profession-select .select__indicator-separator {
+  background-color: var(--border);
 }
